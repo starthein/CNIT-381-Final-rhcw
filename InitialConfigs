@@ -1,0 +1,104 @@
+hostname Router1
+
+ip domain-name cnit381final.com
+
+username admin password admin
+
+crypto key generate rsa modulus 1024
+
+enable secret admin
+
+line vty 0 15
+login local
+transport input ssh
+
+interface g0/0/0 
+ ip add 10.10.10.1 255.255.255.0
+ no shut
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+hostname Router2
+
+ip domain-name cnit381final.com
+
+username admin password admin
+
+crypto key generate rsa modulus 1024
+
+enable secret admin
+
+line vty 0 15
+login local
+transport input ssh
+
+interface g0/0/0 
+ ip add 10.10.10.2 255.255.255.0
+ no shut
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+hostname Router3
+
+ip domain-name cnit381final.com
+
+username admin password admin
+
+crypto key generate rsa modulus 1024
+
+enable secret admin
+
+line vty 0 15
+login local
+transport input ssh
+
+interface g0/0/0 
+ ip add 10.10.10.3 255.255.255.0
+ no shut
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+hostname Switch1
+
+ip domain-name cnit381final.com
+
+username admin password admin
+
+crypto key generate rsa modulus 1024
+
+enable secret admin
+
+line vty 0 15
+login local
+transport input ssh
+
+interface vlan1
+ ip add 10.10.10.4 255.255.255.0
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+hostname Switch2
+
+ip domain-name cnit381final.com
+
+username admin password admin
+
+crypto key generate rsa modulus 1024
+
+enable secret admin
+
+line vty 0 15
+login local
+transport input ssh
+
+interface vlan1
+ ip add 10.10.10.5 255.255.255.0
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+Computer 
+
+sudo ip addr add 10.10.10.6/24 dev enp0s8
+
+||||||||||||||||||||||||||||||||||||||||||||||||||||||
+
