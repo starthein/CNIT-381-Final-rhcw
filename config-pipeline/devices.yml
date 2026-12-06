@@ -21,17 +21,10 @@ devices:
   - interfaces:
       - name: vlan10
         description: Management
-        ip: 10.10.10.4 
+        ip: 10.10.10.1 
         mask: 255.255.255.0
   
   - name: Switch2
-  - interfaces:
-      - name: vlan10
-        description: Management
-        ip: 10.10.10.5 
-        mask: 255.255.255.0
-
-  - name: Switch3
   - interfaces:
       - name: vlan10
         description: Management
