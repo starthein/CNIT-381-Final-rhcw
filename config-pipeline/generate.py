@@ -33,3 +33,15 @@ def main():
         for e in errors:
             print(" -", e)
         sys.exit(1)
+    tmpl = Template(TEMPLATE.read_text())
+    OUT.mkdir(exist_ok=True)
+    for dev in devices:
+        cfg = tmpl.render(device=dev)
+        (OUT / f"{dev['name']}.cfg").write_text(cfg)
+        print(f"--- configs/{dev['name']}.cfg ---")
+        print(cfg)
+    print(f"OK - generated {len(devices)} device config(s)")
+    
+if __name__ == "__main__":
+    main()
+
