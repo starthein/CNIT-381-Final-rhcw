@@ -1,0 +1,12 @@
+---
+- name: backup running-config on devices
+  hosts: devices
+  gather_facts: false
+
+  tasks:
+    - name: backup running-config to control node
+      ios_config:
+        backup: yes
+        backup_options:
+          filename: "{{ inventory_hostname }}_running_config.txt"
+          dir_path: "/home/devasc/cnit381-final/backups"

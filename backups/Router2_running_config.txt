@@ -1,0 +1,173 @@
+Building configuration...
+
+
+Current configuration : 2133 bytes
+!
+! Last configuration change at 21:45:11 UTC Sun Dec 6 2026 by admin
+!
+version 16.6
+service timestamps debug datetime msec
+service timestamps log datetime msec
+platform qfp utilization monitor load 80
+no platform punt-keepalive disable-kernel-core
+!
+hostname Router2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+vrf definition Mgmt-intf
+ !
+ address-family ipv4
+ exit-address-family
+ !
+ address-family ipv6
+ exit-address-family
+!
+logging buffered 16384
+enable secret 5 $1$8heT$rWTT6UJPPyM7JMVKkF2Gq.
+!
+no aaa new-model
+!
+ip domain name cnit381final.com
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+subscriber templating
+! 
+! 
+! 
+! 
+!
+!
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+license udi pid ISR4331/K9 sn FLM240600AD
+diagnostic bootup level minimal
+spanning-tree extend system-id
+!
+!
+!
+username admin password 0 admin
+!
+redundancy
+ mode none
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface Loopback0
+ description Data interface
+ ip address 192.168.30.1 255.255.255.0
+!
+interface Loopback1
+ description Data interface
+ ip address 192.168.40.1 255.255.255.0
+!
+interface Loopback2
+ description Data interface
+ ip address 192.168.50.1 255.255.255.0
+!
+interface GigabitEthernet0/0/0
+ description Ansible Management Interface
+ ip address 10.10.10.2 255.255.255.0
+ negotiation auto
+!
+interface GigabitEthernet0/0/1
+ no ip address
+ negotiation auto
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ negotiation auto
+!
+interface Serial0/1/0
+ no ip address
+!
+interface Serial0/1/1
+ no ip address
+!
+interface GigabitEthernet0
+ vrf forwarding Mgmt-intf
+ no ip address
+ negotiation auto
+!
+!
+router eigrp 100
+ network 10.10.10.0 0.0.0.255
+ network 192.168.30.0
+ network 192.168.40.0
+ network 192.168.50.0
+!
+ip forward-protocol nd
+no ip http server
+ip http secure-server
+ip tftp source-interface GigabitEthernet0
+!
+!
+!
+!
+!
+!
+control-plane
+!
+banner motd ^C
+Authorized Access Only
+^C
+!
+line con 0
+ transport input none
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ login local
+ transport input ssh
+line vty 5 15
+ login local
+ transport input ssh
+!
+ntp server 216.239.35.0
+wsma agent exec
+!
+wsma agent config
+!
+wsma agent filesys
+!
+wsma agent notify
+!
+!
+end

@@ -1,0 +1,14 @@
+---
+
+- name: configure ntp and logging
+  hosts: devices
+  gather_facts: false
+  tasks:
+    - name: configure ntp
+      ios_config:
+        lines:
+          - ntp server 192.168.0.1
+    - name: configure logging buffer
+      ios_config:
+        lines:
+          - logging buffered 16384
