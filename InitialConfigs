@@ -72,8 +72,14 @@ line vty 0 15
 login local
 transport input ssh
 
+vlan 10
+name Management
+
+int range g1/0/1-3
+switchport mode access
+switchport access vlan 10
+
 interface vlan10
-name mangement
  ip add 10.10.10.4 255.255.255.0
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -92,8 +98,10 @@ line vty 0 15
 login local
 transport input ssh
 
+vlan 10
+name Management
+
 interface vlan10
-name mangement
  ip add 10.10.10.5 255.255.255.0
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
