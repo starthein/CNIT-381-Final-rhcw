@@ -6,8 +6,8 @@ on:
 
 jobs:
   generate:
-  runs-on: ubuntu-latest
-  steps:
+    runs-on: ubuntu-latest
+    steps:
     - uses: actions/checkout@v5
 
     - name: Install tools
