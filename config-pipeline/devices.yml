@@ -14,7 +14,7 @@ devices:
   - name: Router3
   - interfaces:
       - name: gig0/0/0 
-        ip: 10.10.10.3 
+        ip: 10.10.10.2
         mask: 255.255.255.0
 
   - name: Switch1
