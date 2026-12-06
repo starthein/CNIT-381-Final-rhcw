@@ -72,7 +72,8 @@ line vty 0 15
 login local
 transport input ssh
 
-interface vlan1
+interface vlan10
+name mangement
  ip add 10.10.10.4 255.255.255.0
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -91,7 +92,8 @@ line vty 0 15
 login local
 transport input ssh
 
-interface vlan1
+interface vlan10
+name mangement
  ip add 10.10.10.5 255.255.255.0
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
