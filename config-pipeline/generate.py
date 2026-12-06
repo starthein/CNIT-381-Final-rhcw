@@ -24,7 +24,7 @@ def validate(devices):
                  errors.append(f"duplicate IP {ip} on {dev['name']} {intf['name']} and {seen[ip]}")
              else:
                  seen[ip] = f"{dev['name']} {intf['name']}"
-     return errors
+    return errors
             
 def main():
     devices = load_intent()["devices"]
