@@ -1,0 +1,53 @@
+---
+- name: set description on router interface
+  hosts: routers 
+  gather_facts: false
+  tasks:
+    - name: set description
+      ios_config:
+        parents: interface GigabitEthernet0/0/0
+        lines:
+          - description Ansible Management Interface
+
+- name: set description on switch interface
+  hosts: switches
+  gather_facts: false
+  tasks:
+    - name: set description switches
+      ios_config:
+       parents: interface GigabitEthernet1/0/4
+       lines:
+         - description Ansible Management Interface
+
+- name: set banner on all devices
+  hosts: devices
+  gather_facts: false
+  tasks:
+    - name: set banner
+      ios_banner:
+        banner: motd
+        text: Authorized Access Only
+        state: present
+
+- name: set loopbacks on routers
+  hosts: routers
+  gather_facts: false
+  tasks:
+    - name: configure lo0
+      ios_config:
+        parents: interface Loopback0
+        lines:
+         - description Data interface
+         - ip address {{ loopback_ip_1 }} 255.255.255.0
+    - name: configure lo1
+      ios_config:
+        parents: interface Loopback1
+        lines:
+         - description Data interface
+         - ip address {{ loopback_ip_2 }} 255.255.255.0
+    - name: configure lo2
+      ios_config:
+        parents: interface Loopback2
+        lines:
+         - description Data interface
+         - ip address {{ loopback_ip_3 }} 255.255.255.0

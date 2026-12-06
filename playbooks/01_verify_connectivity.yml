@@ -1,0 +1,15 @@
+---
+- name: verify login
+  hosts: devices
+  gather_facts: false
+  
+  tasks:
+    - name: grab show command output
+      ios_command:
+        commands:
+          - show version | include Cisco IOS Software
+      register: output
+
+    - name: display output
+      debug:
+        msg: "{{ inventory_hostname }}: {{ output.stdout[0] }}" 
