@@ -16,15 +16,15 @@ def validate(devices):
         for intf in dev.get("interfaces", []):
             ip = intf["ip"]
             try:
-                 ipaddress.ip_address(ip)
+                ipaddress.ip_address(ip)
             except ValueError:
                 errors.append(f"{dev['name']} {intf['name']}: invalid IP {ip}")
                 continue
             if ip in seen:
-                 errors.append(f"duplicate IP {ip} on {dev['name']} {intf['name']} and {seen[ip]}")
+                errors.append(f"duplicate IP {ip} on {dev['name']} {intf['name']} and {seen[ip]}")
             else:
                 seen[ip] = f"{dev['name']} {intf['name']}"
-                return errors
+    return errors
 def main():
     devices = load_intent()["devices"]
     errors = validate(devices)
