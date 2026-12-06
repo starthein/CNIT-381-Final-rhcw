@@ -1,0 +1,60 @@
+devices:
+  - name: Router1
+  - interfaces:
+      - name: gig0/0/0 
+        ip: 10.10.10.1 
+        mask: 255.255.255.0
+
+  - name: Router2
+  - interfaces:
+      - name: gig0/0/0 
+        ip: 10.10.10.2
+        mask: 255.255.255.0
+  
+  - name: Router3
+  - interfaces:
+      - name: gig0/0/0 
+        ip: 10.10.10.3 
+        mask: 255.255.255.0
+
+  - name: Switch1
+  - interfaces:
+      - name: vlan1
+        ip: 10.10.10.4 
+        mask: 255.255.255.0
+  
+  - name: Switch1
+  - interfaces:
+      - name: vlan1
+        ip: 10.10.10.5 
+        mask: 255.255.255.0
+devices:
+  - name: Router1
+  - interfaces:
+      - name: gig0/0/0 
+        ip: 10.10.10.1 
+        mask: 255.255.255.0
+
+  - name: Router2
+  - interfaces:
+      - name: gig0/0/0 
+        ip: 10.10.10.2
+        mask: 255.255.255.0
+  
+  - name: Router3
+  - interfaces:
+      - name: gig0/0/0 
+        ip: 10.10.10.3 
+        mask: 255.255.255.0
+
+  - name: Switch1
+  - interfaces:
+      - name: vlan1
+        ip: 10.10.10.4 
+        mask: 255.255.255.0
+  
+  - name: Switch1
+  - interfaces:
+      - name: vlan1
+        ip: 10.10.10.5 
+        mask: 255.255.255.0
