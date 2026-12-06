@@ -1,31 +1,31 @@
 devices:
   - name: Router1
-  - interfaces:
+    interfaces:
       - name: gig0/0/0 
         ip: 10.10.10.1 
         mask: 255.255.255.0
 
   - name: Router2
-  - interfaces:
+    interfaces:
       - name: gig0/0/0 
         ip: 10.10.10.2
         mask: 255.255.255.0
   
   - name: Router3
-  - interfaces:
+    interfaces:
       - name: gig0/0/0 
         ip: 10.10.10.3
         mask: 255.255.255.0
 
   - name: Switch1
-  - interfaces:
+    interfaces:
       - name: vlan10
         description: Management
         ip: 10.10.10.4
         mask: 255.255.255.0
   
   - name: Switch2
-  - interfaces:
+    interfaces:
       - name: vlan10
         description: Management
         ip: 10.10.10.5 
