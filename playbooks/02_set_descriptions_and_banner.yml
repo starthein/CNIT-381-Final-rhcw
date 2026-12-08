@@ -13,11 +13,16 @@
   hosts: switches
   gather_facts: false
   tasks:
-    - name: set description switches
+    - name: set description g1/0/4
       ios_config:
        parents: interface GigabitEthernet1/0/4
        lines:
          - description Ansible Management Interface
+     - name: set description g1/0/6
+      ios_config:
+       parents: interface GigabitEthernet1/0/6
+       lines:
+         - description Data Interface
 
 - name: set banner on all devices
   hosts: devices
