@@ -1,6 +1,6 @@
 ---
 
-- name: create data vlan and trunk ports on switches
+- name: create vlans and trunk ports between switches
   hosts: switches
   gather_facts: false
   tasks:
@@ -17,6 +17,17 @@
     - name: create trunk port between switches
       ios_config:
         parents: interface GigabitEthernet1/0/6
+        lines:
+          - switchport mode trunk
+          - switchport trunk allowed vlan 10,20
+
+- name: create trunk port to router
+  hosts: Switch1
+  gather_facts: false
+  tasks:
+ - name: create trunk port to router
+      ios_config:
+        parents: interface GigabitEthernet1/0/7
         lines:
           - switchport mode trunk
           - switchport trunk allowed vlan 10,20
