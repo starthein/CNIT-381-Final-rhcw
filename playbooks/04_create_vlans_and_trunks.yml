@@ -4,11 +4,16 @@
   hosts: switches
   gather_facts: false
   tasks:
+    - name: create vlan 10
+      ios_config:
+        parents: vlan 10
+        lines:
+          - name Staff
     - name: create vlan 20
       ios_config:
         parents: vlan 20
         lines:
-          - name Data
+          - name IT
     - name: create trunk port between switches
       ios_config:
         parents: interface GigabitEthernet1/0/4
